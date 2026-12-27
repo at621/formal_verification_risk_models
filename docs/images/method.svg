@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 812" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title id="t">The verification method in eight steps</title>
-  <desc id="d">1 Write the methodology. 2 Write the same rules in Lean. 3 Build the engine. 4 Compare the engine with the specification. If they are not equal: 5 find a counterexample, 6 correct the engine, and return to step 4. If they are equal: 7 prove it for every loan, 8 reconcile a portfolio.</desc>
+  <desc id="d">1 Write the methodology. 2 Write the same rules in Lean. 3 Build the engine. 4 Compare the engine with the specification: do both give the same ECL for every valid loan? If no, as for the original engine in round 1: 5 find a counterexample, 6 correct the engine, and return to step 4. If yes, as for the corrected engine in round 2: 7 prove it for every valid loan, 8 reconcile the portfolio.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#57606a"/></marker>
   </defs>
@@ -24,9 +24,11 @@
   <g font-size="15" fill="#424a53">
     <text x="284" y="329">what ECL should be</text>
     <text x="684" y="329">what the code calculates</text>
-    <text x="284" y="493" font-weight="700" fill="#a40e26">Not equal</text>
-    <text x="684" y="493" font-weight="700" fill="#116329">Equal</text>
-    <text transform="translate(40 569) rotate(-90)" text-anchor="middle">check again</text>
+    <text x="284" y="482" font-weight="700" fill="#a40e26">No (round 1)</text>
+    <text x="284" y="502">Original engine</text>
+    <text x="684" y="482" font-weight="700" fill="#116329">Yes (round 2)</text>
+    <text x="684" y="502">Corrected engine</text>
+    <text transform="translate(40 569) rotate(-90)" text-anchor="middle">back to step 4</text>
   </g>
 
   <!-- boxes -->
@@ -61,8 +63,8 @@
     <text x="144" y="389">Compare the engine with the specification</text>
     <text x="144" y="553">Find a counterexample</text>
     <text x="144" y="717">Correct the engine</text>
-    <text x="544" y="553">Prove it for every loan</text>
-    <text x="544" y="717">Reconcile a portfolio</text>
+    <text x="544" y="553">Prove it for every valid loan</text>
+    <text x="544" y="717">Reconcile the portfolio</text>
   </g>
 
   <!-- what the step is -->
@@ -70,11 +72,11 @@
     <text x="344" y="84">The ECL rules in words and formulas</text>
     <text x="144" y="250">The mathematical specification</text>
     <text x="544" y="250">The code that calculates ECL</text>
-    <text x="144" y="414">Do both give the same ECL for every admissible loan? Lean checks each proof.</text>
-    <text x="144" y="578">One loan that proves the difference</text>
-    <text x="144" y="742">Repair the component that is wrong</text>
-    <text x="544" y="578">No admissible loan is left out</text>
-    <text x="544" y="742">Compare the amounts loan by loan</text>
+    <text x="144" y="414">Do both give the same ECL for every valid loan? Lean checks each proof.</text>
+    <text x="144" y="578">Find a loan that the engine gets wrong</text>
+    <text x="144" y="742">Fix the errors, then repeat step 4</text>
+    <text x="544" y="578">Not just for the loans that were tested</text>
+    <text x="544" y="742">Cross-check the amounts loan by loan</text>
   </g>
 
   <!-- result in this project -->
@@ -82,8 +84,8 @@
     <text x="344" y="109">Here: 16 requirements, then frozen</text>
     <text x="144" y="275">Here: frozen before step 3 began</text>
     <text x="544" y="275">Here: 3 errors planted on purpose</text>
-    <text x="144" y="439">Here: 26 properties checked, the first time by a separate validator</text>
-    <text x="144" y="603">Here: 7 of 26 disproved, 3 causes</text>
+    <text x="144" y="439">Here: 26 properties checked in each round, round 1 by a separate AI agent</text>
+    <text x="144" y="603">Here: 7 of 26 disproved, due to 3 errors</text>
     <text x="144" y="767">Here: 3 lines of code changed</text>
     <text x="544" y="603">Here: 26 of 26 properties proved</text>
     <text x="544" y="767">Here: 150 of 150 loans match</text>
