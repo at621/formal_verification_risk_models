@@ -1,0 +1,13 @@
+Effect of each error: difference from the specified ECL
+All loans (150), specified ECL 53211705.69
+  IVF-1 marginal PD only  -37816800.48 (-71.068574%), loans affected: 146
+  IVF-2 discounting only  3665369.53 (6.888277%), loans affected: 144
+  IVF-3 weighting only    12877748.26 (24.200969%), loans affected: 139
+  all three (original)    -31696757.53 (-59.567265%), loans affected: 144
+  none (corrected)        0.00 (0.000000%), loans affected: 0
+Normal loans only (124), specified ECL 10097816.78
+  IVF-1 marginal PD only  -587253.48 (-5.815648%), loans affected: 124
+  IVF-2 discounting only  481298.80 (4.766365%), loans affected: 124
+  IVF-3 weighting only    -360713.45 (-3.572192%), loans affected: 124
+  all three (original)    -401951.87 (-3.980582%), loans affected: 124
+  none (corrected)        0.00 (0.000000%), loans affected: 0

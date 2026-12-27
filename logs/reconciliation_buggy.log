@@ -1,0 +1,22 @@
+Engine: original (Implementation_Buggy)
+Loans (all Valid):              150
+Exact matches (PASS):           6
+Differences (FAIL):             144
+  overstated / understated:     35 / 109
+Specified portfolio ECL:        53211705.69
+Implemented portfolio ECL:      21514948.16
+Net difference:                 -31696757.53 (-59.567265%)
+Sum of absolute differences:    31755043.09 (59.676800%)
+Loans within a 1% tolerance:   27
+Loans within a 2% tolerance:   45
+Loans within a 5% tolerance:   96
+By case type (loans, exact matches, expected, implemented):
+  normal: 124, 0, 10097816.78, 9695864.90
+  boundary: 15, 3, 220679.54, 84981.86
+  extreme: 8, 0, 42737597.52, 11578489.55
+  compensating: 3, 3, 155611.85, 155611.85
+Exact matches with a positive ECL: 3
+  L0136 (compensating): 1451.52
+  L0137 (compensating): 4929.37
+  L0138 (compensating): 149230.96
+

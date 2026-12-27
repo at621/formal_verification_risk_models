@@ -1,0 +1,13 @@
+# Phase 1 freeze 2026-12-27T11:26:16Z (one wording fix in section 9 item 2 before Phase 2 began)
+1ffbd7764c1985e29974900fd41f92168f0aaef40148314a733df28cfd560515 *METHODOLOGY.md
+81a2649a330edd0e38578adf0205c56e6dbb905c2cb03507019aa3ef26634bd5 *tools/worked_examples.py
+# Phase 2 freeze 2026-12-27T16:13:04Z (first version that compiles; no implementation file existed)
+da4bf9acf098087fba10cc0c1f830ee5ad3f29d8c2469a18828f78b5876a72e0 *Specification.lean
+# Phase 3 record 2026-12-27T16:13:20Z
+e0eb0965ebbb02efb43a1ec16eba3e525b8c9dac696d2cc1022b1e0250e5890f *Implementation_Buggy.lean
+83f868a500e54de93691ca8f6eb75bfdef0b0eea81099b9af56d4146f4994207 *SEEDED_ERRORS.md
+# Phase 4 record 2026-12-27T16:28:15Z (validator files as delivered)
+f4d5001fe5a3b4602e202c862cc727afd8a9443ad6ee73f174f8fac4051ff21e *evidence/phase4_as_delivered/Counterexamples.lean
+a4597f5f3953061b1ca8ad88e15c11e70a8ce4d3b9019a061d7a68bd3514c507 *evidence/phase4_as_delivered/Verification.lean
+3b60ae42fe8c2e291ac4d4e9d71c44a4fbf967552d9030d375b993a7dc68a48d *evidence/phase4_as_delivered/INDEPENDENT_FINDINGS.md
+# Layout change 2026-12-27: METHODOLOGY.md and SEEDED_ERRORS.md are now in docs/, the .lean files in lean/. Contents and hashes unchanged.

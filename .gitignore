@@ -1,0 +1,7 @@
+# Build files and the downloaded Mathlib. No trailing slash: on WSL this can be a link.
+.lake
+__pycache__
+
+# Long local logs, recreated by tools/setup_wsl.sh and tools/verify_all.sh
+logs/compilation.log
+logs/dependency_setup.log

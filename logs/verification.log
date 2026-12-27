@@ -1,0 +1,78 @@
+# Verification run 2026-12-27T16:57:08Z
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+
+== Frozen files
+PASS  docs/METHODOLOGY.md matches its frozen hash 1ffbd7764c1985e29974900fd41f92168f0aaef40148314a733df28cfd560515
+PASS  lean/Specification.lean matches its frozen hash da4bf9acf098087fba10cc0c1f830ee5ad3f29d8c2469a18828f78b5876a72e0
+PASS  lean/Implementation_Buggy.lean matches its frozen hash e0eb0965ebbb02efb43a1ec16eba3e525b8c9dac696d2cc1022b1e0250e5890f
+PASS  docs/SEEDED_ERRORS.md matches its frozen hash 83f868a500e54de93691ca8f6eb75bfdef0b0eea81099b9af56d4146f4994207
+
+== Build and proofs
+PASS  clean build of all modules
+PASS  no errors and no 'sorry' warnings in the build log
+PASS  no forbidden constructs in the source files
+PASS  leanchecker replayed: Specification Implementation_Buggy Implementation_Fixed EngineCounterexamples Verification Verification_Fixed
+PASS  audit self-test
+SELF-TEST PASSED: planted_sorry would be rejected because of [sorryAx]
+SELF-TEST PASSED: planted_native would be rejected because of [planted_native._native.native_decide.ax_1_1]
+PASS  list of errors written to logs/lean_error_list.txt
+
+== Numerical runs
+PASS  reconciliation run: buggy
+PASS  reconciliation run: fixed
+PASS  reconciliation run: attribution
+PASS  Python cross-check
+data/reconciliation.csv: 150 loans, 150 expected values confirmed by Python, mismatches: none
+Specified portfolio ECL according to Python: 53211705.69
+PASS  Python cross-check
+data/reconciliation_fixed.csv: 150 loans, 150 expected values confirmed by Python, mismatches: none
+Specified portfolio ECL according to Python: 53211705.69
+PASS  corrected engine matches on every loan
+
+== Audit output and axioms (from the build log)
+info: lean/AxiomAudit.lean:21:0: AXIOM AUDIT PASSED: 574 declarations checked, including 272 theorems. Axioms used: [Quot.sound,
+ Classical.choice,
+ propext]
+info: lean/AxiomAudit.lean:50:0: INDEPENDENCE CHECK PASSED: IFRS9.Buggy.implementedPortfolioECL does not use the specification
+info: lean/AxiomAudit.lean:50:0: INDEPENDENCE CHECK PASSED: IFRS9.Buggy.report does not use the specification
+info: lean/AxiomAudit.lean:50:0: INDEPENDENCE CHECK PASSED: IFRS9.Fixed.fixedPortfolioECL does not use the specification
+info: lean/AxiomAudit.lean:50:0: INDEPENDENCE CHECK PASSED: IFRS9.Fixed.report does not use the specification
+info: lean/AxiomAudit.lean:67:0: IFRS9.VerificationFixed.fixedECL_eq_specifiedECL : ∀ (x : IFRS9.Loan),
+  IFRS9.Valid x → IFRS9.Fixed.fixedECL x = IFRS9.specifiedECL x
+info: lean/AxiomAudit.lean:68:0: IFRS9.Verification.implementedECL_not_correct : ¬IFRS9.CorrectECL IFRS9.Buggy.implementedECL
+info: lean/AxiomAudit.lean:72:0: 'IFRS9.VerificationFixed.hazardCurve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:73:0: 'IFRS9.VerificationFixed.lgdCurve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:74:0: 'IFRS9.VerificationFixed.survivalCurve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:75:0: 'IFRS9.VerificationFixed.marginalCurve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:76:0: 'IFRS9.VerificationFixed.discountCurve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:77:0: 'IFRS9.VerificationFixed.scenarioLoss_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:78:0: 'IFRS9.VerificationFixed.probabilityWeight_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:79:0: 'IFRS9.VerificationFixed.fixedECL_correct_any_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:80:0: 'IFRS9.VerificationFixed.fixedECL_eq_specifiedECL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:81:0: 'IFRS9.VerificationFixed.fixedECL_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:82:0: 'IFRS9.VerificationFixed.validity_is_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:83:0: 'IFRS9.VerificationFixed.portfolio_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:84:0: 'IFRS9.VerificationFixed.report_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:85:0: 'IFRS9.VerificationFixed.reported_portfolio_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:86:0: 'IFRS9.VerificationFixed.fixedECL_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:87:0: 'IFRS9.VerificationFixed.fixedECL_zeroEAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:88:0: 'IFRS9.VerificationFixed.fixedECL_zeroLGD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:89:0: 'IFRS9.VerificationFixed.fixedECL_zeroPD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:90:0: 'IFRS9.VerificationFixed.stress_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:91:0: 'IFRS9.VerificationFixed.hazardCurve_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:92:0: 'IFRS9.VerificationFixed.lgdCurve_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:93:0: 'IFRS9.VerificationFixed.survivalCurve_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:94:0: 'IFRS9.VerificationFixed.marginalCurve_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:95:0: 'IFRS9.VerificationFixed.discountCurve_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:96:0: 'IFRS9.VerificationFixed.zero_weight_no_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:97:0: 'IFRS9.VerificationFixed.repaid_only_year_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:98:0: 'IFRS9.VerificationFixed.marginalCurve_sum_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:99:0: 'IFRS9.VerificationFixed.counterexamples_resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:100:0: 'IFRS9.VerificationFixed.worked_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:101:0: 'IFRS9.Verification.implementedECL_not_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:102:0: 'IFRS9.Verification.marginalCurve_not_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:103:0: 'IFRS9.Verification.discountCurve_not_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AxiomAudit.lean:104:0: 'IFRS9.Verification.probabilityWeight_not_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6685 jobs).
+
+OVERALL: ALL CHECKS PASSED

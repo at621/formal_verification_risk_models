@@ -1,0 +1,53 @@
+PART 1: VALUES CALCULATED BY LEAN
+
+ERROR 1 (IVF-1, REQ-007): marginal PD, function marginalCurve
+  Input:             conditional PD 10% in year 1 and 20% in year 2
+  Specification:     0.100000, 0.180000
+  Original engine:   0.090000, 0.144000   equal: false
+  Corrected engine:  0.100000, 0.180000   equal: true
+
+ERROR 2 (IVF-2, REQ-008): discount factor, function discountCurve
+  Input:             EIR 5%, years 1 and 2
+  Specification:     0.952381, 0.907029
+  Original engine:   1.000000, 0.952381   equal: false
+  Corrected engine:  0.952381, 0.907029   equal: true
+
+ERROR 3 (IVF-3, REQ-011): scenario weighting, function probabilityWeight
+  Input:             correct scenario ECLs of loanScenario, weights 50% and 50%
+  Specification:     4032.614400
+  Original engine:   3689.472000   equal: false
+  Corrected engine:  4032.614400   equal: true
+
+RESULT: ECL of the methodology's Example A, all three errors together
+  Input:             see METHODOLOGY.md, section 10
+  Specification:     20496.685714
+  Original engine:   20435.912567   equal: false
+  Corrected engine:  20496.685714   equal: true
+
+PART 2: DISPROOFS ACCEPTED BY LEAN  (¬ means "it is not true that", ∀ means "for every")
+
+Verification.marginalCurve_not_correct : ¬∀ (x : Loan),
+    Valid x →
+      ∀ s ∈ x.scenarios,
+        Buggy.marginalCurve (Verification.yearly x.periods.length (Spec.condPD x s)) =
+          Verification.yearly x.periods.length (Spec.marginalPD x s)
+Verification.discountCurve_not_correct : ¬∀ (x : Loan),
+    Valid x → Buggy.discountCurve x.eir x.periods.length = Verification.yearly x.periods.length (Spec.discount x)
+Verification.probabilityWeight_not_correct : ¬∀ (x : Loan),
+    Valid x →
+      Buggy.probabilityWeight (Spec.scenarioECL x) x.scenarios =
+        (List.map (fun s => s.weight * Spec.scenarioECL x s) x.scenarios).sum
+Verification.scenarioLoss_not_correct : ¬∀ (x : Loan),
+    Valid x → ∀ s ∈ x.scenarios, Buggy.scenarioLoss x.eir x.periods s = Spec.scenarioECL x s
+Verification.implementedECL_not_correct : ¬CorrectECL Buggy.implementedECL
+Verification.portfolio_not_correct : ¬∀ (xs : List Loan),
+    (∀ x ∈ xs, Valid x) → Buggy.implementedPortfolioECL xs = specifiedPortfolioECL xs
+Verification.marginalCurve_sum_not_correct : ¬∀ (x : Loan),
+    Valid x →
+      ∀ s ∈ x.scenarios,
+        (Buggy.marginalCurve (Buggy.hazardCurve s x.periods)).sum =
+          1 - (Buggy.survivalCurve 1 (Buggy.hazardCurve s x.periods)).getLastD 1
+
+PART 3: PROOF ACCEPTED BY LEAN FOR THE CORRECTED ENGINE
+
+VerificationFixed.fixedECL_eq_specifiedECL : ∀ (x : Loan), Valid x → Fixed.fixedECL x = specifiedECL x

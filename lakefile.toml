@@ -1,0 +1,26 @@
+name = "IFRS9_Formal_Verification"
+version = "1.0.0"
+defaultTargets = ["IFRS9"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "IFRS9"
+srcDir = "lean"
+roots = [
+  "Specification",
+  "Implementation_Buggy",
+  "EngineCounterexamples",
+  "Verification",
+  "Implementation_Fixed",
+  "Verification_Fixed",
+  "AxiomAudit",
+  "TestCases",
+]

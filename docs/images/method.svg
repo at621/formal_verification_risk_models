@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 812" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">The verification method in eight steps</title>
+  <desc id="d">1 Write the methodology. 2 Write the same rules in Lean. 3 Build the engine. 4 Compare the engine with the specification. If they are not equal: 5 find a counterexample, 6 correct the engine, and return to step 4. If they are equal: 7 prove it for every loan, 8 reconcile a portfolio.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#57606a"/></marker>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="810" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+
+  <!-- connectors -->
+  <g fill="none" stroke="#57606a" stroke-width="2">
+    <path d="M470 130 V158 H270 V188" marker-end="url(#a)"/>
+    <path d="M470 130 V158 H670 V188" marker-end="url(#a)"/>
+    <path d="M270 294 V352" marker-end="url(#a)"/>
+    <path d="M670 294 V352" marker-end="url(#a)"/>
+    <path d="M270 458 V516" marker-end="url(#a)"/>
+    <path d="M670 458 V516" marker-end="url(#a)"/>
+    <path d="M270 622 V680" marker-end="url(#a)"/>
+    <path d="M670 622 V680" marker-end="url(#a)"/>
+    <path d="M90 733 H50 V405 H88" marker-end="url(#a)"/>
+  </g>
+
+  <!-- connector labels -->
+  <g font-size="15" fill="#424a53">
+    <text x="284" y="329">what ECL should be</text>
+    <text x="684" y="329">what the code calculates</text>
+    <text x="284" y="493" font-weight="700" fill="#a40e26">Not equal</text>
+    <text x="684" y="493" font-weight="700" fill="#116329">Equal</text>
+    <text transform="translate(40 569) rotate(-90)" text-anchor="middle">check again</text>
+  </g>
+
+  <!-- boxes -->
+  <g stroke-width="1.5">
+    <rect x="290" y="24" width="360" height="106" rx="8" fill="#f6f8fa" stroke="#afb8c1"/>
+    <rect x="90" y="190" width="360" height="104" rx="8" fill="#f6f8fa" stroke="#afb8c1"/>
+    <rect x="490" y="190" width="360" height="104" rx="8" fill="#f6f8fa" stroke="#afb8c1"/>
+    <rect x="90" y="354" width="760" height="104" rx="8" fill="#ddf4ff" stroke="#0969da"/>
+    <rect x="90" y="518" width="360" height="104" rx="8" fill="#fff1f0" stroke="#cf222e"/>
+    <rect x="90" y="682" width="360" height="104" rx="8" fill="#fff1f0" stroke="#cf222e"/>
+    <rect x="490" y="518" width="360" height="104" rx="8" fill="#e6f9ea" stroke="#1a7f37"/>
+    <rect x="490" y="682" width="360" height="104" rx="8" fill="#e6f9ea" stroke="#1a7f37"/>
+  </g>
+
+  <!-- step numbers -->
+  <g font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <circle cx="318" cy="53" r="15" fill="#424a53"/><text x="318" y="58.5">1</text>
+    <circle cx="118" cy="219" r="15" fill="#424a53"/><text x="118" y="224.5">2</text>
+    <circle cx="518" cy="219" r="15" fill="#424a53"/><text x="518" y="224.5">3</text>
+    <circle cx="118" cy="383" r="15" fill="#0969da"/><text x="118" y="388.5">4</text>
+    <circle cx="118" cy="547" r="15" fill="#cf222e"/><text x="118" y="552.5">5</text>
+    <circle cx="118" cy="711" r="15" fill="#cf222e"/><text x="118" y="716.5">6</text>
+    <circle cx="518" cy="547" r="15" fill="#1a7f37"/><text x="518" y="552.5">7</text>
+    <circle cx="518" cy="711" r="15" fill="#1a7f37"/><text x="518" y="716.5">8</text>
+  </g>
+
+  <!-- titles -->
+  <g font-size="19" font-weight="700" fill="#1f2328">
+    <text x="344" y="59">Write the methodology</text>
+    <text x="144" y="225">Write the same rules in Lean</text>
+    <text x="544" y="225">Build the engine</text>
+    <text x="144" y="389">Compare the engine with the specification</text>
+    <text x="144" y="553">Find a counterexample</text>
+    <text x="144" y="717">Correct the engine</text>
+    <text x="544" y="553">Prove it for every loan</text>
+    <text x="544" y="717">Reconcile a portfolio</text>
+  </g>
+
+  <!-- what the step is -->
+  <g font-size="15" fill="#424a53">
+    <text x="344" y="84">The ECL rules in words and formulas</text>
+    <text x="144" y="250">The mathematical specification</text>
+    <text x="544" y="250">The code that calculates ECL</text>
+    <text x="144" y="414">Do both give the same ECL for every admissible loan? Lean checks each proof.</text>
+    <text x="144" y="578">One loan that proves the difference</text>
+    <text x="144" y="742">Repair the component that is wrong</text>
+    <text x="544" y="578">No admissible loan is left out</text>
+    <text x="544" y="742">Compare the amounts loan by loan</text>
+  </g>
+
+  <!-- result in this project -->
+  <g font-size="15" font-weight="700" fill="#1f2328">
+    <text x="344" y="109">Here: 16 requirements, then frozen</text>
+    <text x="144" y="275">Here: frozen before step 3 began</text>
+    <text x="544" y="275">Here: 3 errors planted on purpose</text>
+    <text x="144" y="439">Here: 26 properties checked, the first time by a separate validator</text>
+    <text x="144" y="603">Here: 7 of 26 disproved, 3 causes</text>
+    <text x="144" y="767">Here: 3 lines of code changed</text>
+    <text x="544" y="603">Here: 26 of 26 properties proved</text>
+    <text x="544" y="767">Here: 150 of 150 loans match</text>
+  </g>
+</svg>
